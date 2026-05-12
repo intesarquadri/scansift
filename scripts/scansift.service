@@ -1,0 +1,23 @@
+[Unit]
+Description=Scansift SaaS API (Gunicorn)
+After=network.target
+
+[Service]
+User=scansift
+Group=www-data
+WorkingDirectory=/var/scansift_saas
+EnvironmentFile=/var/scansift_saas/.env
+ExecStart=/var/scansift_saas/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:5000 \
+    --timeout 60 \
+    --access-logfile /var/log/scansift/access.log \
+    --error-logfile  /var/log/scansift/error.log \
+    'app:create_app()'
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

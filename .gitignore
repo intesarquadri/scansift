@@ -1,0 +1,14 @@
+.env
+*.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+logs/
+backups/
+.DS_Store
